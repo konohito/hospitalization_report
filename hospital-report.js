@@ -1073,9 +1073,9 @@ function validateForm() {
         isValid = false;
     }
 
-    // 入院の場合の追加チェック
+    // 入院の場合の追加チェック（診断名は任意）
     if (reason && reason.value === 'hospital') {
-        const hospitalFields = ['hospitalDate', 'hospitalName', 'hospitalDiagnosis'];
+        const hospitalFields = ['hospitalDate', 'hospitalName'];
         hospitalFields.forEach(fieldId => {
             const field = document.getElementById(fieldId);
             if (!field.value) {
@@ -1083,20 +1083,11 @@ function validateForm() {
                 isValid = false;
             }
         });
-
-        const diagnosis = document.getElementById('hospitalDiagnosis');
-        if (diagnosis.value === 'その他') {
-            const otherDiagnosis = document.getElementById('hospitalOtherDiagnosisText');
-            if (!otherDiagnosis.value) {
-                showError(otherDiagnosis);
-                isValid = false;
-            }
-        }
     }
 
-    // 中止の場合の追加チェック
+    // 中止の場合の追加チェック（診断名は任意）
     if (reason && reason.value === 'stop') {
-        const stopFields = ['stopDate', 'stopDiagnosis'];
+        const stopFields = ['stopDate'];
         stopFields.forEach(fieldId => {
             const field = document.getElementById(fieldId);
             if (!field.value) {
